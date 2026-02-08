@@ -1,0 +1,35 @@
+# 基础依赖（兼容IndexTTS）
+python>=3.10
+numpy>=1.24.0
+scipy>=1.10.0
+soundfile>=0.12.1
+librosa>=0.10.1
+ffmpeg-python>=0.2.0
+
+# PyTorch（根据CUDA版本调整，建议保留IndexTTS原版本）
+torch>=2.0.1
+torchvision>=0.15.2
+torchaudio>=2.0.2
+
+# HuggingFace生态（LLM/IndexTTS共用）
+transformers>=4.30.2
+tokenizers>=0.13.3
+sentencepiece>=0.1.99
+huggingface-hub>=0.16.4
+
+# IndexTTS核心依赖
+funasr>=1.0.2
+onnxruntime-gpu>=1.15.1  # 若无GPU，替换为 onnxruntime>=1.15.1
+pyaudio>=0.2.13
+
+# 本项目UI依赖（Gradio 4.x）
+gradio==4.14.0  # 固定版本避免兼容问题
+
+# 工具类依赖
+pyyaml>=6.0.1    # 配置文件解析
+loguru>=0.7.0    # 日志管理
+cn2an>=0.5.22    # 数字转汉字（v0.2优化用）
+requests>=2.31.0 # HTTP请求（HuggingFace镜像/API调用）
+asttokens>=2.2.1 # JSON清洗（AST解析）
+regex>=2023.6.3  # 正则清洗LLM输出
+

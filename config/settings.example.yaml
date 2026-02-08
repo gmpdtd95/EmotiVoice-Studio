@@ -1,0 +1,33 @@
+# 模型路径配置 (请使用绝对路径，注意 Windows 下的反斜杠需转义或使用单斜杠)
+paths:
+  # IndexTTS 项目根目录 (infer_v2.py 所在的上一级或同级，用于引用模块)
+  indextts_root: "yourpath/index-tts"
+  # IndexTTS 的 checkpoints 目录
+  indextts_model_dir: "yourpath/index-tts/checkpoints"
+  # IndexTTS 的 config.yaml 路径
+  indextts_config: "yourpath/index-tts/checkpoints/config.yaml"
+  # Qwen/Unimo 模型目录
+  unimo_model_dir: "yourpath/UnimoModelQwen2.5-0.6B"
+  # 输出目录
+  output_dir: "yourpath/outputs"
+  # 日志目录
+  log_dir: "yourpath/logs"
+
+# 系统设置
+system:
+  # 调试等级: DEBUG, INFO, WARNING, ERROR
+  log_level: "INFO" 
+  # 端口
+  port: 7860
+  share: False
+
+# 命名规则配置
+naming:
+  # 可选变量: {index}, {timestamp}, {role}, {text}, {duration}
+  # 默认: 五位数编号-年月日时分秒-角色-本句内容缩略-音频秒数
+  default_template: "{index:05d}-{timestamp}-{role}-{text}-{duration}s"
+  text_max_len: 10  # 文件名中文本摘要的最大长度
+
+advanced:
+  # 除非你安装了 Visual Studio C++ 编译器，否则请设为 False，避免红字警告
+  use_cuda_kernel: False
